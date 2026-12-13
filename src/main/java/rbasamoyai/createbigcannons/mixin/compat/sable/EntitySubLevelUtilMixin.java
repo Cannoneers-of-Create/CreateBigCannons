@@ -25,8 +25,15 @@ public class EntitySubLevelUtilMixin {
     @WrapOperation(method = "kickEntity", at = @At(value = "INVOKE", target = "Lorg/joml/Vector3d;mul(D)Lorg/joml/Vector3d;"))
     private static Vector3d createbigcannons$kickEntity$mul(Vector3d instance, double scalar, Operation<Vector3d> original,
                                                             @Local(argsOnly = true) Entity entity) {
-        if (entity instanceof AbstractCannonProjectile && CBCConfigs.server().compat.sableProjectilesInheritPhysicsObjectVelocity.get())
-            Sable.HELPER.getVelocity(entity.level(), JOMLConversion.toJOML(entity.position()), instance);
+        if (entity instanceof AbstractCannonProjectile && CBCConfigs.server().compat.sableProjectilesInheritPhysicsObjectVelocity.get()) {
+            final Vector3d position = JOMLConversion.toJOML(entity.position());
+            final SubLevel subLevel = Sable.HELPER.getContaining(entity.level(), position);
+            // Sable can eject projectiles after marking their sub-level as removed.
+            if (subLevel == null || subLevel.isRemoved())
+                instance.zero();
+            else
+                Sable.HELPER.getVelocity(entity.level(), subLevel, position, instance);
+        }
         return original.call(instance, scalar);
     }
 
