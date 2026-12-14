@@ -66,6 +66,13 @@ public class FluidShellBlockEntity extends AbstractFluidShellBlockEntity {
     }
 
     @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        // Fluid is already stored as the createbigcannons:fluid_content item component (see collectImplicitComponents).
+        super.removeComponentsFromTag(tag);
+        tag.remove("FluidContent");
+    }
+
+    @Override
     protected void applyImplicitComponents(DataComponentInput componentInput) {
         super.applyImplicitComponents(componentInput);
         if (this.level != null)

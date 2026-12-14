@@ -48,6 +48,13 @@ public class FuzedBlockEntity extends BigCannonProjectileBlockEntity {
     }
 
     @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        // Fuze is already stored as the createbigcannons:fuze item component (see collectImplicitComponents).
+        super.removeComponentsFromTag(tag);
+        tag.remove("Fuze");
+    }
+
+    @Override
     protected void writeSafeComponents(PatchedDataComponentMap safeComponents) {
         super.writeSafeComponents(safeComponents);
         ItemStack fuze = this.getFuze();
