@@ -119,6 +119,15 @@ public class AutocannonAmmoContainerBlockEntity extends BlockEntity implements I
 	}
 
     @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove("Ammo");
+        tag.remove("Tracers");
+        tag.remove("TracerSpacing");
+        tag.remove("CustomName");
+    }
+
+    @Override
     protected void applyImplicitComponents(DataComponentInput componentInput) {
         this.ammoStack = componentInput.getOrDefault(CBCDataComponents.AMMO, ItemContainerContents.EMPTY).copyOne();
         this.tracerStack = componentInput.getOrDefault(CBCDataComponents.TRACERS, ItemContainerContents.EMPTY).copyOne();

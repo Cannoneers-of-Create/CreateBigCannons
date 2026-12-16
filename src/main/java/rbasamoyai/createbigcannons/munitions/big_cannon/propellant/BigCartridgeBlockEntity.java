@@ -37,6 +37,12 @@ public class BigCartridgeBlockEntity extends SyncedBlockEntity implements Specia
     }
 
     @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        super.removeComponentsFromTag(tag);
+        tag.remove("Power");
+    }
+
+    @Override
     protected void applyImplicitComponents(DataComponentInput componentInput) {
         this.power = componentInput.getOrDefault(CBCDataComponents.POWER, 0);
     }

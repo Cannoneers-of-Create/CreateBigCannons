@@ -50,6 +50,14 @@ public class BigCannonProjectileBlockEntity extends SyncedBlockEntity implements
         tag.put("Tracer", this.getTracer().saveOptional(registries));
     }
 
+    @Override
+    public void removeComponentsFromTag(CompoundTag tag) {
+        // Tracer is already stored as the createbigcannons:tracer item component (see collectImplicitComponents),
+        // so don't duplicate it in minecraft:block_entity_data when the block is picked/copied.
+        super.removeComponentsFromTag(tag);
+        tag.remove("Tracer");
+    }
+
     protected void writeSafeComponents(PatchedDataComponentMap safeComponents) {
         ItemStack tracer = this.getTracer();
         if (tracer.isEmpty()) {
